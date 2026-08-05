@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Factory Digital Twin</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>SMART FACTORY DIGITAL TWIN</h1><p>Industry 4.0 • Unit II Interactive Learning Dashboard</p></div><div id="clock"></div></header>
+<main>
+<section class="factory">
+  <div class="machine">
+    <div class="machine-head">CNC MACHINE DT-01</div>
+    <div class="machine-body"><div class="spindle" id="spindle"></div><div class="bed"></div></div>
+    <div id="machineStatus" class="status normal">NORMAL</div>
+  </div>
+  <div class="flow">SENSORS → IIoT GATEWAY → DIGITAL TWIN → PREDICTIVE MAINTENANCE</div>
+</section>
+
+<section class="grid">
+<div class="card">
+<h2>Live Sensor Controls</h2>
+<label>🌡 Temperature <b><span id="tempVal">45</span> °C</b></label>
+<input id="temp" type="range" min="20" max="120" value="45">
+<label>〰 Vibration <b><span id="vibVal">2.0</span> mm/s</b></label>
+<input id="vib" type="range" min="0" max="12" value="2" step=".1">
+<label>◉ Pressure <b><span id="pressVal">5.0</span> bar</b></label>
+<input id="press" type="range" min="0" max="10" value="5" step=".1">
+<label>⚙ Spindle Speed <b><span id="rpmVal">1800</span> rpm</b></label>
+<input id="rpm" type="range" min="0" max="4000" value="1800" step="50">
+<div class="buttons"><button onclick="preset('normal')">Normal</button><button onclick="preset('warning')">Warning</button><button onclick="preset('critical')">Critical</button><button onclick="resetTwin()">Reset</button></div>
+</div>
+
+<div class="card">
+<h2>Digital Twin Monitor</h2>
+<div class="metrics">
+<div><span>Health Index</span><strong id="health">100%</strong></div>
+<div><span>Failure Risk</span><strong id="risk">LOW</strong></div>
+<div><span>Maintenance</span><strong id="maint">Not Required</strong></div>
+<div><span>Machine State</span><strong id="state">Healthy</strong></div>
+</div>
+<h3>Predictive Maintenance Alert</h3><div id="alert" class="alert ok">All monitored parameters are within the normal operating range.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>Sensor Trend — Digital Twin Data Stream</h2>
+<canvas id="chart" width="1000" height="250"></canvas>
+</section>
+
+<section class="grid">
+<div class="card">
+<h2>Student Challenge</h2>
+<p>Adjust the sensor values and identify when the machine changes from <b>Normal → Warning → Critical</b>.</p>
+<div id="challenge"></div><button onclick="newChallenge()">New Challenge</button>
+</div>
+<div class="card">
+<h2>Learning Connection</h2>
+<p><b>Physical machine:</b> Produces operating data.</p>
+<p><b>Sensors:</b> Measure temperature, vibration and pressure.</p>
+<p><b>IIoT:</b> Transfers sensor information to the digital environment.</p>
+<p><b>Digital Twin:</b> Represents the machine condition virtually.</p>
+<p><b>Predictive Analytics:</b> Uses changing conditions to indicate maintenance risk.</p>
+</div>
+</section>
+</main>
+<footer>U21MIX09 • Introduction to Industry 4.0 • Smart Devices in Industry 4.0</footer>
+<script src="script.js"></script>
+</body></html>
